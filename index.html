@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#e85d04" />
+  <title>Построй свой дом</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="scene"></canvas>
+
+    <header class="topbar">
+      <h1>Построй свой дом</h1>
+    </header>
+
+    <div class="hud" id="hud" hidden>
+      <aside class="progress-card" aria-label="Прогресс строительства">
+        <div class="progress-row" data-key="brick">
+          <span class="swatch swatch-brick"></span>
+          <span>Кирпичи</span>
+          <strong id="count-brick">0/52</strong>
+        </div>
+        <div class="progress-row" data-key="window">
+          <span class="swatch swatch-window"></span>
+          <span>Окна</span>
+          <strong id="count-window">0/2</strong>
+        </div>
+        <div class="progress-row" data-key="door">
+          <span class="swatch swatch-door"></span>
+          <span>Дверь</span>
+          <strong id="count-door">0/1</strong>
+        </div>
+        <div class="progress-row" data-key="roof">
+          <span class="swatch swatch-roof"></span>
+          <span>Крыша</span>
+          <strong id="count-roof">0/1</strong>
+        </div>
+      </aside>
+
+      <p class="hint" id="hint"></p>
+      <p class="toast" id="toast" hidden></p>
+    </div>
+
+    <div class="height-panel" id="height-panel" hidden>
+      <button type="button" class="height-btn" id="btn-up" aria-label="Поднять крюк">▲</button>
+      <input type="range" id="height-slider" min="8" max="100" value="55" orient="vertical" aria-label="Высота крюка" />
+      <button type="button" class="height-btn" id="btn-down" aria-label="Опустить крюк">▼</button>
+      <span class="height-label">Высота</span>
+    </div>
+
+    <button type="button" class="grab-btn" id="grab-btn" hidden>Взять</button>
+
+    <div class="overlay" id="start-overlay">
+      <div class="panel">
+        <p class="badge">строительная площадка</p>
+        <h2>Построй свой дом</h2>
+        <p class="lead">Двойным кликом возьмите кирпич краном, поднесите к контуру площадки и положите на зелёную подсветку. Так, кирпич за кирпичом, соберите стены, вставьте дверь и окна, сверху два ряда и крышу.</p>
+        <ul class="howto">
+          <li>Курсор ведёт крюк</li>
+          <li>Двойной клик — взять или положить деталь</li>
+          <li>Зелёная рамка — место, куда ляжет кирпич</li>
+          <li>Колёсико или ▲▼ — высота крюка</li>
+        </ul>
+        <button type="button" class="primary-btn" id="start-btn">Начать стройку</button>
+      </div>
+    </div>
+
+    <div class="overlay overlay-win" id="win-overlay" hidden>
+      <div class="panel">
+        <p class="badge">готово</p>
+        <h2>Дом построен!</h2>
+        <p class="lead">Посмотрите на дом с двускатной крышей. Когда будете готовы — можно построить ещё один.</p>
+        <button type="button" class="primary-btn" id="again-btn">Построить заново</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/game.js" defer></script>
+</body>
+</html>
